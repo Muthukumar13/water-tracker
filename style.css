@@ -1,0 +1,273 @@
+:root {
+    --ink-color: #2c3e50;
+    --paper-color: #fdfbf7;
+    --water-color: #3498db;
+    --accent-color: #e74c3c;
+    --font-hand: 'Patrick Hand', cursive;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: var(--font-hand);
+    background-color: var(--paper-color);
+    color: var(--ink-color);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow-x: hidden;
+}
+
+/* Paper Texture Effect */
+.paper-texture {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: radial-gradient(#d0d0d0 1px, transparent 1px);
+    background-size: 20px 20px;
+    opacity: 0.3;
+    z-index: -1;
+    pointer-events: none;
+}
+
+.container {
+    width: 100%;
+    max-width: 400px;
+    padding: 20px;
+    text-align: center;
+}
+
+header h1 {
+    font-size: 2.5rem;
+    margin-bottom: 10px;
+    text-decoration: underline;
+    text-decoration-style: wavy;
+    text-decoration-color: var(--water-color);
+}
+
+.date-display {
+    font-size: 1.2rem;
+    margin-bottom: 20px;
+    opacity: 0.8;
+}
+
+/* Character Section */
+.character-section {
+    margin-bottom: 30px;
+    position: relative;
+    height: 200px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+}
+
+.speech-bubble {
+    background: white;
+    border: 2px solid var(--ink-color);
+    border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%; /* Irregular shape */
+    padding: 15px;
+    margin-bottom: 10px;
+    position: relative;
+    max-width: 250px;
+    box-shadow: 3px 3px 0 rgba(0,0,0,0.1);
+    animation: float 3s ease-in-out infinite;
+}
+
+.speech-bubble::after {
+    content: '';
+    position: absolute;
+    bottom: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    border-width: 10px 10px 0;
+    border-style: solid;
+    border-color: var(--ink-color) transparent transparent transparent;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-5px); }
+}
+
+.character {
+    width: 120px;
+    height: 120px;
+}
+
+.sketch-svg {
+    width: 100%;
+    height: 100%;
+    filter: drop-shadow(2px 2px 0 rgba(0,0,0,0.1));
+}
+
+/* Wobbly effect for SVG strokes */
+.wobbly-stroke {
+    stroke-dasharray: 300;
+    stroke-dashoffset: 0;
+}
+
+/* Water Bottle */
+.water-bottle-container {
+    height: 250px;
+    width: 120px;
+    margin: 0 auto 20px;
+    position: relative;
+}
+
+.water-bottle {
+    height: 100%;
+    width: 100%;
+    border: 3px solid var(--ink-color);
+    border-radius: 10px 10px 40px 40px; /* Bottle shape */
+    position: relative;
+    overflow: hidden;
+    background: rgba(255, 255, 255, 0.5);
+    /* Hand-drawn border effect */
+    box-shadow: 
+        inset 0 0 0 2px rgba(0,0,0,0.05),
+        2px 2px 0 rgba(0,0,0,0.1); 
+}
+
+/* Neck of the bottle */
+.water-bottle::before {
+    content: '';
+    position: absolute;
+    top: -20px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 40px;
+    height: 20px;
+    border: 3px solid var(--ink-color);
+    border-bottom: none;
+    background: rgba(255, 255, 255, 0.5);
+}
+
+.water-fill {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 0%; /* Dynamic */
+    background-color: var(--water-color);
+    transition: height 1s cubic-bezier(0.4, 0, 0.2, 1);
+    opacity: 0.8;
+    /* Wavy top */
+    border-top: 2px solid rgba(255,255,255,0.5);
+}
+
+/* Bubbles in water */
+.water-fill::after {
+    content: '';
+    position: absolute;
+    top: 10px;
+    left: 20%;
+    width: 10px;
+    height: 10px;
+    border: 1px solid rgba(255,255,255,0.6);
+    border-radius: 50%;
+}
+
+.measurement-lines {
+    position: absolute;
+    right: -40px;
+    top: 0;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 20px 0;
+    font-size: 0.9rem;
+}
+
+.measurement-lines span::before {
+    content: '-';
+    margin-right: 5px;
+}
+
+.stats {
+    font-size: 1.5rem;
+    font-weight: bold;
+    margin-bottom: 20px;
+}
+
+/* Controls */
+.controls {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+}
+
+.sketch-btn {
+    background: white;
+    border: 2px solid var(--ink-color);
+    padding: 10px 20px;
+    font-family: var(--font-hand);
+    font-size: 1.2rem;
+    cursor: pointer;
+    border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px; /* Sketchy border */
+    transition: transform 0.1s, box-shadow 0.1s;
+    box-shadow: 2px 2px 0 rgba(0,0,0,0.1);
+}
+
+.sketch-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 4px 4px 0 rgba(0,0,0,0.1);
+}
+
+.sketch-btn:active {
+    transform: translateY(1px);
+    box-shadow: 1px 1px 0 rgba(0,0,0,0.1);
+}
+
+.sketch-btn.danger {
+    border-color: var(--accent-color);
+    color: var(--accent-color);
+}
+
+/* Checkbox */
+.reminder-controls {
+    margin-top: 20px;
+}
+
+.sketch-checkbox {
+    display: inline-flex;
+    align-items: center;
+    cursor: pointer;
+    font-size: 1.2rem;
+    user-select: none;
+}
+
+.sketch-checkbox input {
+    display: none;
+}
+
+.checkmark {
+    height: 25px;
+    width: 25px;
+    border: 2px solid var(--ink-color);
+    margin-right: 10px;
+    display: inline-block;
+    position: relative;
+    border-radius: 3px; /* Slightly rounded */
+}
+
+.sketch-checkbox input:checked ~ .checkmark::after {
+    content: '✓';
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 1.5rem;
+    color: var(--water-color);
+    font-weight: bold;
+}

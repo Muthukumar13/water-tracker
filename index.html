@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sketchnote Water Tracker</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="paper-texture"></div>
+    <div class="container">
+        <header>
+            <h1>Hydration Tracker</h1>
+            <div class="date-display" id="dateDisplay"></div>
+        </header>
+
+        <main>
+            <div class="character-section">
+                <div class="speech-bubble" id="quoteBubble">
+                    <p id="quoteText">Stay hydrated!</p>
+                </div>
+                <div class="character" id="character">
+                    <!-- Simple SVG Character that changes expression -->
+                    <svg viewBox="0 0 100 100" class="sketch-svg">
+                        <!-- Head -->
+                        <circle cx="50" cy="50" r="40" stroke="black" stroke-width="3" fill="none" class="wobbly-stroke"/>
+                        <!-- Eyes -->
+                        <circle cx="35" cy="45" r="3" fill="black" />
+                        <circle cx="65" cy="45" r="3" fill="black" />
+                        <!-- Mouth (Happy) -->
+                        <path id="mouthHappy" d="M 30 60 Q 50 80 70 60" stroke="black" stroke-width="3" fill="none" stroke-linecap="round" style="display: none;"/>
+                        <!-- Mouth (Tired/Straight) -->
+                        <path id="mouthTired" d="M 30 65 Q 50 65 70 65" stroke="black" stroke-width="3" fill="none" stroke-linecap="round" />
+                        <!-- Sweat drop (for tired) -->
+                        <path id="sweatDrop" d="M 85 30 Q 85 40 80 40 Q 75 40 75 30 Q 80 20 85 30" stroke="black" stroke-width="2" fill="none" style="display: block;"/>
+                    </svg>
+                </div>
+            </div>
+
+            <div class="tracker-section">
+                <div class="water-bottle-container">
+                    <div class="water-bottle">
+                        <div class="water-fill" id="waterFill"></div>
+                        <div class="bottle-outline"></div>
+                        <div class="measurement-lines">
+                            <span>2L</span>
+                            <span>1.5L</span>
+                            <span>1L</span>
+                            <span>0.5L</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="stats">
+                    <p><span id="currentIntake">0</span> / <span id="dailyGoal">2000</span> ml</p>
+                </div>
+            </div>
+
+            <div class="controls">
+                <button class="sketch-btn" onclick="addWater(250)">+ 250ml</button>
+                <button class="sketch-btn" onclick="addWater(500)">+ 500ml</button>
+                <button class="sketch-btn danger" onclick="resetDay()">Reset</button>
+            </div>
+            
+            <div class="reminder-controls">
+                <label class="sketch-checkbox">
+                    <input type="checkbox" id="reminderToggle">
+                    <span class="checkmark"></span>
+                    Enable Reminders
+                </label>
+            </div>
+        </main>
+    </div>
+    <script src="app.js"></script>
+</body>
+</html>
